@@ -1,24 +1,26 @@
-# README
+# 思考リセットゲーム
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## 概要
+学習の休憩が下手で、集中が途切れてしまうことが多かったため、
+「短時間で緊張感を味わい、負けたら学習に戻る」ためのミニゲームとして制作。
 
-Things you may want to cover:
+1ターンごとに「守る」か「避ける」を選ぶ心理戦ゲーム。
+連続成功で守る成功率が低下し、失敗時は30%で即死。
 
-* Ruby version
+## ゲーム仕様
+- 守る成功率：100% → 40% → 15% → 5%
+- 守る失敗時：30%で死亡
+- 避ける：30%で死亡
+- 死亡時はゲームオーバー画面表示
 
-* System dependencies
+## 使用技術
+- Ruby 3.x
+- Rails 7
+- Tailwind CSS
+- sessionによる状態管理
 
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+## 学んだこと
+- Webはリクエストごとに状態が消える
+- sessionで状態を保持できる
+- GETとPOSTの違い
+- UIとロジックの分離
