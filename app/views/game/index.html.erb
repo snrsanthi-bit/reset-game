@@ -1,27 +1,140 @@
-<h1>敵</h1>
+<!DOCTYPE html>
 
-<p>一撃必殺を構えている…</p>
-
-<hr>
-
-<p>TURN: <%= session[:turn] %></p>
-<p>DEF CHAIN: <%= session[:def_chain] %></p>
-<p class="rate">SUCCESS RATE: <%= @session_rate %>%</p>
-
-
-<hr>
-
-<div class="buttons">
-  <%= button_to "守る", action_path(choice: "guard") %>
-  <%= button_to "避ける", action_path(choice: "evade") %>
+<html class="dark" lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Psychological Battle UI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#de3b3b",
+              "background-light": "#f8f6f6",
+              "background-dark": "#120808",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "Noto Sans JP", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-red {
+            animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .scanline-overlay {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary/30 min-h-screen flex flex-col overflow-hidden">
+<!-- Scanline Effect Overlay -->
+<div class="fixed inset-0 scanline-overlay z-50 pointer-events-none opacity-30"></div>
+<!-- Top Navigation / Status -->
+<header class="relative z-10 p-6 flex flex-col items-center justify-center border-b border-primary/10">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-sm">warning</span>
+<span class="text-xs tracking-[0.4em] uppercase opacity-50 font-medium">Hostile Encounter</span>
 </div>
-
-
-<% if session[:dead] %>
-  <h2>命中。</h2>
-  <p>ゲーム終了。</p>
-
-  <%= button_to "もう一回", reset_path %>
-<% else %>
-  <!-- 通常ゲーム画面 -->
+<h1 class="text-5xl font-bold tracking-widest text-white mb-2">敵</h1>
+<div class="flex items-center gap-3">
+<div class="h-[1px] w-8 bg-primary/40"></div>
+<p class="text-primary text-sm font-bold tracking-tighter animate-pulse-red uppercase">
+                一撃必殺を構えている…
+            </p>
+<div class="h-[1px] w-8 bg-primary/40"></div>
+</div>
+</header>
+<!-- Main Tactical Readout -->
+<main class="flex-1 flex flex-col items-center justify-center px-6 relative z-10">
+<!-- Turn & Chain Stats -->
+<div class="grid grid-cols-2 gap-4 w-full max-w-sm mb-12">
+<div class="flex flex-col border-l-2 border-white/20 pl-4 py-1">
+<span class="text-[10px] uppercase tracking-widest text-white/40 font-bold">Chronos</span>
+<span class="text-2xl font-bold tracking-tight">TURN: <%= session[:turn] %></span>
+</div>
+<div class="flex flex-col border-l-2 border-primary/20 pl-4 py-1">
+<span class="text-[10px] uppercase tracking-widest text-primary/60 font-bold">Def Chain</span>
+<span class="text-2xl font-bold tracking-tight text-primary/80"><%= session[:def_chain] %></span>
+</div>
+</div>
+<!-- Central Focal Point -->
+<div class="flex flex-col items-center space-y-2 py-10 w-full max-w-md relative">
+<!-- Decorative Corners -->
+<div class="absolute top-0 left-0 w-4 h-4 border-t border-l border-primary"></div>
+<div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-primary"></div>
+<div class="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-primary"></div>
+<div class="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-primary"></div>
+<span class="text-xs tracking-[0.5em] uppercase text-white/40 mb-2">NEXT DEFENSE SUCCESS RATE</span>
+<div class="flex flex-col items-center">
+<h2 class="text-7xl md:text-8xl font-black text-primary tracking-tighter drop-shadow-[0_0_15px_rgba(222,59,59,0.3)]">
+                     <%= @session_rate %><span class="text-3xl font-light opacity-80">%</span>
+</h2>
+<div class="h-1 w-48 bg-white/5 mt-4 overflow-hidden rounded-full">
+<div class="h-full bg-primary w-[ <%= @session_rate %>%]"></div>
+</div>
+<p class="mt-6 text-[11px] font-mono tracking-[0.3em] uppercase text-white/60">
+                    Success Rate Emphasized
+                </p>
+</div>
+</div>
+<!-- Tech Readouts (Bottom) -->
+<div class="mt-16 w-full max-w-sm">
+<div class="flex justify-between items-end border-b border-white/10 pb-2 mb-4">
+<div class="flex flex-col">
+<span class="text-[9px] uppercase tracking-widest text-white/30">System Status</span>
+<span class="text-[10px] font-mono text-primary/80">ANALYSIS COMPLETE // LETHAL PROBABILITY HIGH</span>
+</div>
+<span class="material-symbols-outlined text-white/20 text-lg">barcode_scanner</span>
+</div>
+</div>
+</main>
+<!-- Tactical Actions -->
+<footer class="p-6 pb-12 relative z-10 border-t border-white/5 bg-black/20">
+<div class="max-w-md mx-auto grid grid-cols-2 gap-4">
+<%= button_to action_path(choice: "guard"), method: :post, class: "group relative flex flex-col items-center justify-center py-6 px-4 border border-white/20 hover:border-white hover:bg-white/5 transition-all active:scale-[0.98]" do %>
+<span class="text-[10px] text-white/40 uppercase tracking-[0.2em] mb-2 font-mono">Option 01</span>
+<span class="text-lg font-bold tracking-[0.5em] font-mono">[ 守る ]</span>
+<div class="absolute bottom-0 left-0 w-0 h-[2px] bg-white group-hover:w-full transition-all duration-300"></div>
 <% end %>
+<%= button_to action_path(choice: "evade"), method: :post, class: "group relative flex flex-col items-center justify-center py-6 px-4 border border-primary/40 hover:border-primary hover:bg-primary/5 transition-all active:scale-[0.98]" do %>
+<span class="text-[10px] text-primary/40 uppercase tracking-[0.2em] mb-2 font-mono text-primary/60">Option 02</span>
+<span class="text-lg font-bold tracking-[0.5em] font-mono text-primary">[ 避ける ]</span>
+<div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-300"></div>
+<% end %>
+</div>
+<div class="mt-8 flex justify-center items-center gap-6 opacity-20">
+<span class="text-[8px] tracking-[0.4em] font-mono uppercase">Session ID: AX-920</span>
+<span class="text-[8px] tracking-[0.4em] font-mono uppercase">Kernel: 2.0.4-Lethal</span>
+</div>
+</footer>
+<% if session[:dead] %>
+  <div class="overlay">
+    <div class="overlay-box">
+      <h3>SYSTEM FAILURE</h3>
+      <p>命中。</p>
+      <%= button_to "REBOOT", reset_path, class: "reboot-btn" %>
+    </div>
+  </div>
+<% end %>
+</body></html>
