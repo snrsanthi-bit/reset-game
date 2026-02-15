@@ -2,6 +2,7 @@ class GameController < ApplicationController
   def index
     session[:turn] ||= 1
     session[:def_chain] ||= 0
+    session[:dead] ||= false
 
     next_chain = session[:def_chain] + 1
 
@@ -15,21 +16,52 @@ class GameController < ApplicationController
         15
       else
         5
-      end    
+      end  
   end
 
   def action
     session[:turn] ||= 1
     session[:def_chain] ||= 0
+    session[:dead] ||= false
 
     session[:turn] += 1
 
     if params[:choice] == "guard"
-      session[:def_chain] += 1
+
+      # 次に守った場合の成功率を決める
+      next_chain = session[:def_chain] + 1
+
+     success_rate =
+      case next_chain
+      when 1
+        100
+      when 2
+        40
+      when 3
+        15
+      else
+        5
+      end
+
+      # 守る成功判定
+      if rand(100) < success_rate
+        session[:def_chain] += 1
+      else
+        session[:def_chain] = 0
+        session[:dead] = true if rand < 0.3
+      end
+
     else
       session[:def_chain] = 0
+      session[:dead] = true if rand < 0.3
     end
+    redirect_to root_path
+  end
 
+  def reset
+    session[:turn] = 1
+    session[:def_chain] = 0
+    session[:dead] = false
     redirect_to root_path
   end
 end

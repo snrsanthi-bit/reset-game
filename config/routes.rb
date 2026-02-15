@@ -5,5 +5,6 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "articles#index"
   root "game#index"
-  post "action", to:"game#action"
+  post "action", to: "game#action"
+  post "reset", to: "game#reset"
 end

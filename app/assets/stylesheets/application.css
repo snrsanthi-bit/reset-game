@@ -13,3 +13,25 @@
  *= require_tree .
  *= require_self
  */
+ body {
+  background-color: #111;
+  color: #eee;
+  text-align: center;
+  font-family: monospace;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  font-size: 18px;
+}
+.rate {
+  color: #ff4d4d;
+  font-weight: bold;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+}
+

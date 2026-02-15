@@ -6,9 +6,22 @@
 
 <p>TURN: <%= session[:turn] %></p>
 <p>DEF CHAIN: <%= session[:def_chain] %></p>
-<p>SUCCESS RATE: <%= @session_rate %>%</p>
+<p class="rate">SUCCESS RATE: <%= @session_rate %>%</p>
+
 
 <hr>
 
-<%= button_to "守る", action_path(choice: "guard"), method: :post %>
-<%= button_to "避ける", action_path(choice: "evade"), method: :post %>
+<div class="buttons">
+  <%= button_to "守る", action_path(choice: "guard") %>
+  <%= button_to "避ける", action_path(choice: "evade") %>
+</div>
+
+
+<% if session[:dead] %>
+  <h2>命中。</h2>
+  <p>ゲーム終了。</p>
+
+  <%= button_to "もう一回", reset_path %>
+<% else %>
+  <!-- 通常ゲーム画面 -->
+<% end %>
