@@ -11,11 +11,11 @@ class GameController < ApplicationController
       when 1
         100
       when 2
-        40
+        60
       when 3
-        15
+        30
       else
-        5
+        10
       end  
   end
 
@@ -36,11 +36,11 @@ class GameController < ApplicationController
       when 1
         100
       when 2
-        40
+        60
       when 3
-        15
+        30
       else
-        5
+        10
       end
 
       # 守る成功判定
@@ -48,7 +48,7 @@ class GameController < ApplicationController
         session[:def_chain] += 1
       else
         session[:def_chain] = 0
-        session[:dead] = true if rand < 0.3
+        session[:dead] = true if rand < 0.5
       end
 
     else
